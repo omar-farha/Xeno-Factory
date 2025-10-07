@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# مصنع XENO - نظام إدارة المخزون
 
-## Getting Started
+لوحة تحكم عربية كاملة لإدارة مخزون مصنع XENO متصلة بمتجر Shopify.
 
-First, run the development server:
+## 🎯 المميزات
 
+- عرض جميع المنتجات من Shopify عند تحميل الصفحة
+- شريط بحث سريع للبحث عن المنتجات بواسطة SKU أو اسم المنتج
+- بطاقات المنتجات تعرض:
+  - صورة المنتج
+  - اسم المنتج
+  - رقم SKU
+  - الوصف
+  - الكمية المتوفرة في المخزون
+  - الموقع (إن وجد)
+- دعم الوضع الفاتح والداكن
+- تصميم متجاوب للأجهزة اللوحية وأجهزة الكمبيوتر
+- واجهة RTL (من اليمين لليسار) بالعربية
+
+## 🛠️ التقنيات المستخدمة
+
+- **Next.js 15** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Shopify Admin API**
+- **Cairo Font** (خط عربي)
+
+## 📦 التثبيت والتشغيل
+
+1. تأكد من وجود متغيرات البيئة في ملف `.env.local`:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
+SHOPIFY_ADMIN_ACCESS_TOKEN=your_shopify_admin_token_here
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. ثبت المكتبات المطلوبة:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. شغّل الخادم التطويري:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. افتح المتصفح على العنوان:
+```
+http://localhost:3000
+```
 
-## Learn More
+## 🎨 التصميم
 
-To learn more about Next.js, take a look at the following resources:
+- اللون الأساسي: أحمر (#E11D48)
+- خط Cairo للنصوص العربية
+- دعم الوضع الفاتح والداكن
+- تخطيط RTL للعربية
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📁 هيكل المشروع
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+xeno-warehouse/
+├── app/
+│   ├── api/
+│   │   └── products/
+│   │       └── route.ts          # API endpoint لجلب المنتجات من Shopify
+│   ├── globals.css               # الأنماط العامة
+│   ├── layout.tsx                # التخطيط الرئيسي
+│   └── page.tsx                  # الصفحة الرئيسية
+├── components/
+│   ├── Footer.tsx                # مكون التذييل
+│   ├── ProductCard.tsx           # بطاقة المنتج
+│   ├── SearchBar.tsx             # شريط البحث
+│   └── Sidebar.tsx               # الشريط الجانبي
+├── hooks/
+│   └── useTheme.tsx              # Hook للتحكم في الوضع الفاتح/الداكن
+├── types/
+│   └── product.ts                # تعريفات TypeScript للمنتجات
+└── .env.local                    # متغيرات البيئة (Shopify credentials)
+```
 
-## Deploy on Vercel
+## 🔄 الوظائف
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### البحث المحلي
+- يتم جلب جميع المنتجات مرة واحدة من Shopify
+- البحث يتم محليًا دون الحاجة لاستدعاء API في كل مرة
+- البحث يشمل اسم المنتج ورقم SKU
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### تحديث البيانات
+- زر "تحديث البيانات" الأحمر في الشريط الجانبي
+- يعيد جلب جميع المنتجات من Shopify
+
+### الوضع الليلي/النهاري
+- زر التبديل بين الوضع الفاتح والداكن
+- يحفظ التفضيل في localStorage
+
+## 📱 التوافق
+
+- متوافق مع جميع المتصفحات الحديثة
+- تصميم متجاوب للشاشات المختلفة
+- RTL layout للعربية
+
+## 🚀 البناء للإنتاج
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+**نظام بحث المنتجات - مصنع XENO**

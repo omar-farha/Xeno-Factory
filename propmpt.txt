@@ -1,0 +1,62 @@
+
+
+
+>
+> Build a full Arabic warehouse dashboard web app for a factory called **XENO**, connected to a **Shopify store (xeno-eg.myshopify.com)**.
+>
+> ### 🎯 **Goal:**
+>
+> * Display **all products** from Shopify when the dashboard loads.
+> * Workers can use a **search bar** to quickly find products by **SKU or product name** — the search should filter results locally (not call the API each time).
+> * Each product card should show:
+>
+>   * Product image
+>   * Product name
+>   * SKU
+>   * Description (short)
+>   * Available inventory quantity
+>   * Location (if available)
+>
+> ### 🖥️ **UI / Design Requirements:**
+>
+> * Use **Next.js (App Router)** + **TypeScript** + **Tailwind CSS**
+> * Dashboard layout with:
+>
+>   * **Sidebar:** factory logo (مصنع XENO), a red “تحديث البيانات” button, and a Light/Dark mode toggle
+>   * **Main Area:** grid of product cards with search bar on top
+> * Support **Light and Dark Mode** toggle
+> * Color theme:
+>
+>   * Primary color: **Red (#E11D48)**
+>   * Background and text adapt to light/dark modes
+> * Layout direction: **RTL (Arabic)**
+> * Font: **Cairo** or **Tajawal**
+> * Add footer: “نظام بحث المنتجات - مصنع XENO”
+> * Responsive for tablets and desktops
+>
+> ### ⚙️ **API Integration:**
+>
+> * Use **Shopify Admin API** to fetch all products on page
+>
+> * Use environment variables in `.env.local`:
+>
+>   ```bash
+>   SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
+>   SHOPIFY_ADMIN_ACCESS_TOKEN=your_shopify_admin_token_here
+>   ```
+> * On the frontend, fetch data from a Next.js API route (`/api/products`) and store it in state.
+> * Implement a **search filter** in React that filters through loaded products by SKU or product name.
+>
+> ### 🧩 **Technical Requirements:**
+>
+> * Proper folder structure (components, hooks, api routes)
+> *Lang setup English and Arabic text & RTL layout
+> * TypeScript interfaces for product data
+> * Tailwind setup for light/dark mode
+> * Loading spinner while fetching
+> * Error state if API fails
+>
+>
+> The dashboard should look professional, clean, and functional for warehouse workers — showing all products with instant search filtering.
+
+
